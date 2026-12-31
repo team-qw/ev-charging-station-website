@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #050e1c;
+  --color-navy-900: #08172b;
+  --color-navy-800: #0f2340;
+  --color-navy-700: #1a3354;
+  --color-navy-600: #2b4769;
+  --color-ink: #0b1a2e;
+  --color-muted: #54657b;
+  --color-line: #e3e9ef;
+  --color-mist: #f4f7f8;
+
+  --color-volt-50: #ecfbf3;
+  --color-volt-100: #d3f6e3;
+  --color-volt-200: #a8edc9;
+  --color-volt-300: #6fe3ab;
+  --color-volt-400: #34d98c;
+  --color-volt-500: #14bf72;
+  --color-volt-600: #0c9c5c;
+  --color-volt-700: #0b7a4a;
+  --color-volt-800: #0d5f3c;
+
+  --shadow-soft: 0 1px 2px rgb(8 23 43 / 0.04), 0 12px 32px -12px rgb(8 23 43 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(8 23 43 / 0.04), 0 28px 56px -20px rgb(8 23 43 / 0.24);
+  --shadow-glow: 0 10px 30px -8px rgb(20 191 114 / 0.55);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.9s var(--ease-premium) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-flow: flow 2.4s linear infinite;
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -48;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    from {
+      transform: scale(0.8);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-volt-300 text-navy-950;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-volt-500);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(8 23 43 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(8 23 43 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #0b8a52 10%, #14bf72 55%, #0aa6a0 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-light {
+  background-image: linear-gradient(100deg, #a8edc9, #34d98c 50%, #4fd6d0);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy-600) transparent;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-mist/60 px-4 py-3 text-[15px] text-ink transition placeholder:text-slate-400 hover:border-slate-300 focus:border-volt-500 focus:bg-white focus:ring-4 focus:ring-volt-500/15 focus:outline-none;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-rose-400 focus:ring-rose-500/15;
+  }
+}
+
+/* Scroll reveal. Uses animation so hover transitions on the same element keep working. */
+[data-reveal='hidden'] {
+  opacity: 0;
+}
+[data-reveal='shown'] {
+  animation: reveal-in 0.9s var(--ease-premium) var(--reveal-delay, 0ms) backwards;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* Shared Vue transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-premium);
+}
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.list-move,
+.list-enter-active,
+.list-leave-active {
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-premium);
+}
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+.list-leave-active {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
